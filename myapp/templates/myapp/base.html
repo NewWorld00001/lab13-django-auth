@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Блог{% endblock %}</title>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 16px;
+            line-height: 1.7;
+            color: #111;
+            background: #fff;
+        }
+
+        a {
+            color: #111;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Шапка */
+        header {
+            border-bottom: 1px solid #ddd;
+            padding: 20px 0;
+        }
+
+        .header-inner {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .site-title {
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 0.02em;
+        }
+
+        nav {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        nav a {
+            color: #555;
+        }
+
+        nav a:hover {
+            color: #111;
+            text-decoration: none;
+        }
+
+        .nav-username {
+            color: #111;
+            font-weight: bold;
+        }
+
+        /* Кнопка выхода */
+        .btn-logout {
+            background: none;
+            border: 1px solid #ccc;
+            padding: 4px 12px;
+            font-size: 13px;
+            cursor: pointer;
+            color: #555;
+            font-family: inherit;
+        }
+
+        .btn-logout:hover {
+            border-color: #111;
+            color: #111;
+        }
+
+        /* Основной контент */
+        main {
+            max-width: 720px;
+            margin: 48px auto;
+            padding: 0 24px;
+        }
+
+        /* Сообщения */
+        .msg-list {
+            margin-bottom: 32px;
+        }
+
+        .msg {
+            padding: 10px 14px;
+            border-left: 3px solid #ccc;
+            font-size: 14px;
+            margin-bottom: 8px;
+            background: #f9f9f9;
+        }
+
+        .msg.success { border-color: #2a7a2a; }
+        .msg.error   { border-color: #a00; }
+
+        /* Заголовки страниц */
+        .page-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 32px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        /* Карточка записи */
+        .post {
+            margin-bottom: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .post:last-child {
+            border-bottom: none;
+        }
+
+        .post-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        .post-meta {
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 14px;
+        }
+
+        .post-content {
+            color: #333;
+        }
+
+        .post-actions {
+            margin-top: 16px;
+            display: flex;
+            gap: 16px;
+        }
+
+        /* Кнопки действий */
+        .btn {
+            display: inline-block;
+            font-size: 13px;
+            padding: 6px 14px;
+            border: 1px solid #ccc;
+            color: #555;
+            cursor: pointer;
+            font-family: inherit;
+            background: none;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            border-color: #111;
+            color: #111;
+            text-decoration: none;
+        }
+
+        .btn-dark {
+            background: #111;
+            color: #fff;
+            border-color: #111;
+        }
+
+        .btn-dark:hover {
+            background: #333;
+            color: #fff;
+        }
+
+        .btn-danger {
+            border-color: #a00;
+            color: #a00;
+        }
+
+        .btn-danger:hover {
+            background: #a00;
+            color: #fff;
+        }
+
+        /* Форма */
+        .form-wrap {
+            max-width: 420px;
+        }
+
+        .form-wrap h1 {
+            font-size: 22px;
+            margin-bottom: 28px;
+        }
+
+        .form-row {
+            margin-bottom: 18px;
+        }
+
+        .form-row label {
+            display: block;
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 6px;
+            font-family: Arial, sans-serif;
+        }
+
+        .form-row input,
+        .form-row textarea,
+        .field-input {
+            width: 100%;
+            padding: 9px 11px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+            font-family: inherit;
+            color: #111;
+            outline: none;
+            background: #fff;
+        }
+
+        .form-row input:focus,
+        .form-row textarea:focus,
+        .field-input:focus {
+            border-color: #111;
+        }
+
+        .field-error {
+            font-size: 12px;
+            color: #a00;
+            margin-top: 4px;
+            font-family: Arial, sans-serif;
+        }
+
+        .field-help {
+            font-size: 11px;
+            color: #999;
+            margin-top: 4px;
+            font-family: Arial, sans-serif;
+        }
+
+        .form-submit {
+            margin-top: 8px;
+        }
+
+        .form-link {
+            margin-top: 20px;
+            font-size: 13px;
+            color: #888;
+        }
+
+        /* Пустой список */
+        .empty-note {
+            color: #999;
+            font-size: 15px;
+        }
+
+        /* Подтверждение удаления */
+        .confirm-box {
+            padding: 24px;
+            border: 1px solid #eee;
+            background: #fafafa;
+            max-width: 420px;
+        }
+
+        .confirm-box p {
+            margin-bottom: 20px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <a href="{% url 'home' %}" class="site-title">Блог</a>
+
+        <nav>
+            {% if user.is_authenticated %}
+                <span class="nav-username">{{ user.username }}</span>
+                <a href="{% url 'profile' %}">Профиль</a>
+                <a href="{% url 'create_post' %}">Жаңа жазба</a>
+                <form method="post" action="{% url 'logout' %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-logout">Шығу</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Кіру</a>
+                <a href="{% url 'register' %}">Тіркелу</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>
+
+<main>
+    {% if messages %}
+    <div class="msg-list">
+        {% for message in messages %}
+        <div class="msg {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+</main>
+
+</body>
+</html>

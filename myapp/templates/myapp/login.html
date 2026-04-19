@@ -1,0 +1,33 @@
+{% extends 'myapp/base.html' %}
+
+{% block title %}Кіру{% endblock %}
+
+{% block content %}
+
+<div class="form-wrap">
+    <h1>Жүйеге кіру</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="form-row">
+            <label for="username">Пайдаланушы аты</label>
+            <input type="text" id="username" name="username" required>
+        </div>
+
+        <div class="form-row">
+            <label for="password">Пароль</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+
+        <div class="form-submit">
+            <button type="submit" class="btn btn-dark">Кіру</button>
+        </div>
+    </form>
+
+    <div class="form-link">
+        Тіркелмеген бе? <a href="{% url 'register' %}">Тіркелу</a>
+    </div>
+</div>
+
+{% endblock %}

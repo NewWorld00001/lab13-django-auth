@@ -1,0 +1,20 @@
+{% extends 'myapp/base.html' %}
+
+{% block title %}Жазбаны жою{% endblock %}
+
+{% block content %}
+
+<div class="page-title">Жазбаны жою</div>
+
+<div class="confirm-box">
+    <p>"{{ post.title }}" жазбасын жою керек пе?</p>
+    <div style="display: flex; gap: 12px;">
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Жою</button>
+        </form>
+        <a href="{% url 'home' %}" class="btn">Болдырмау</a>
+    </div>
+</div>
+
+{% endblock %}

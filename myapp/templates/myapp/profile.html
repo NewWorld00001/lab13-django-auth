@@ -1,0 +1,36 @@
+{% extends 'myapp/base.html' %}
+
+{% block title %}Профиль{% endblock %}
+
+{% block content %}
+
+<div class="page-title">Профиль</div>
+
+<div style="margin-bottom: 32px; font-size: 14px; color: #555; font-family: Arial, sans-serif;">
+    <p>Пайдаланушы аты: <strong style="color: #111;">{{ user.username }}</strong></p>
+    <p style="margin-top: 6px;">Тіркелген күні: {{ user.date_joined|date:"d.m.Y" }}</p>
+</div>
+
+<div class="page-title" style="font-size: 17px;">Менің жазбаларым ({{ user_posts.count }})</div>
+
+{% if user_posts %}
+    {% for post in user_posts %}
+    <div class="post">
+        <div class="post-title">{{ post.title }}</div>
+        <div class="post-meta">{{ post.created_at|date:"d.m.Y" }}</div>
+        <div class="post-content">{{ post.content|truncatewords:30 }}</div>
+        <div class="post-actions">
+            <a href="{% url 'edit_post' post.pk %}" class="btn">Өңдеу</a>
+            <form method="post" action="{% url 'delete_post' post.pk %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger"
+                        onclick="return confirm('Жазбаны жою керек пе?')">Жою</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <p class="empty-note">Жазбалар жоқ. <a href="{% url 'create_post' %}">Жазба жасаңыз.</a></p>
+{% endif %}
+
+{% endblock %}

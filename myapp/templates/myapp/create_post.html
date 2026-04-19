@@ -1,0 +1,32 @@
+{% extends 'myapp/base.html' %}
+
+{% block title %}Жаңа жазба{% endblock %}
+
+{% block content %}
+
+<div class="form-wrap" style="max-width: 600px;">
+    <h1>Жаңа жазба</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {% for field in form %}
+        <div class="form-row">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}
+                {% for error in field.errors %}
+                <div class="field-error">{{ error }}</div>
+                {% endfor %}
+            {% endif %}
+        </div>
+        {% endfor %}
+
+        <div class="form-submit" style="display: flex; gap: 12px; align-items: center;">
+            <button type="submit" class="btn btn-dark">Сақтау</button>
+            <a href="{% url 'home' %}" class="btn">Болдырмау</a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}
